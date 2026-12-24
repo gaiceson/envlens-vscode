@@ -15,9 +15,10 @@ Created in the Gumroad account `gaiceson@gmail.com`. Existing products were not 
 | Status | **Published** (2026-12-24 09:15 KST) |
 | Cover | `store-assets/envlens-pro-cover-1280x720.png` uploaded as the product cover |
 | Thumbnail | `store-assets/envlens-pro-thumbnail-600x600.png` uploaded |
-| Included files | `store-assets/EnvLens-Pro-Quickstart.pdf` (7.5 KB) and `envlens-1.0.0.vsix` (53.6 KB) |
+| Included files | `store-assets/EnvLens-Pro-Quickstart.pdf` (7.5 KB) and `envlens-1.0.0.vsix` (53.6 KB / 54,926 bytes — rebuilt package `envlens-pro` 1.0.0 after the Marketplace rename, replaces the first upload) |
 | Evidence screenshot | `evidence/gumroad-live.png` (public page: $19, 2 files PDF + VSIX · 61.1 KB) |
 | Live check | `evidence/gumroad-live-check.json` — HTTP 200, "Includes: 2 files · PDF, VSIX · 61.1 KB" |
+| Description link | `marketplace.visualstudio.com/items?itemName=ohtoson.envlens-pro` (updated after the Marketplace rename) |
 
 ## Verification wiring in the extension (`src/config.ts`, `src/core/license.ts`)
 
