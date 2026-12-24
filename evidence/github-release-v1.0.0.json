@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-24T00:35:11.007729+00:00",
+  "repository": "https://github.com/gaiceson/envlens-vscode",
+  "release": {
+    "id": 495430946,
+    "tag": "v1.0.0",
+    "name": "EnvLens v1.0.0 \u2014 .env Sync, Drift Guard & Schema Validator",
+    "url": "https://github.com/gaiceson/envlens-vscode/releases/tag/v1.0.0",
+    "publishedAt": "2026-12-24T00:35:10Z",
+    "draft": false,
+    "prerelease": false
+  },
+  "asset": {
+    "id": 931378270,
+    "name": "envlens-1.0.0.vsix",
+    "size": 54923,
+    "downloadUrl": "https://github.com/gaiceson/envlens-vscode/releases/download/v1.0.0/envlens-1.0.0.vsix",
+    "contentType": "application/vsix"
+  },
+  "localVsixBytes": 54923
+}

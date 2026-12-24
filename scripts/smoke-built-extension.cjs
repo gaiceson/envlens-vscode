@@ -481,10 +481,10 @@ async function main() {
 
   await check("VSIX manifest has the expected identity", async () => {
     assert.equal(pkg.publisher, "ohtoson");
-    assert.equal(pkg.name, "envlens");
+    assert.equal(pkg.name, "envlens-pro");
     assert.equal(pkg.version, "1.0.0");
     assert.ok(pkg.displayName.includes("EnvLens"));
-    assert.ok(manifestXml.includes('Id="envlens"'));
+    assert.ok(manifestXml.includes('Id="envlens-pro"'));
     assert.ok(manifestXml.includes('Publisher="ohtoson"'));
     assert.ok(manifestXml.includes('Version="1.0.0"'));
     assert.ok(report.vsix.files.includes("extension/dist/extension.js"));

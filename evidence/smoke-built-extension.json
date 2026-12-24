@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T00:11:07.526Z",
+  "generatedAt": "2026-12-24T00:37:51.726Z",
   "vsix": {
     "file": "envlens-1.0.0.vsix",
-    "bytes": 54923,
+    "bytes": 54926,
     "manifest": {
-      "id": "ohtoson.envlens",
+      "id": "ohtoson.envlens-pro",
       "version": "1.0.0",
       "displayName": "EnvLens — .env Sync, Drift Guard & Schema Validator"
     },

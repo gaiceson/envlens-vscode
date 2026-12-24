@@ -23,5 +23,5 @@
 ## Package
 
 - `envlens-1.0.0.vsix` — 9 files, 53.64 KB (54,923 bytes)
-- Extension ID: `ohtoson.envlens` · Publisher: `ohtoson`
+- Extension ID: `ohtoson.envlens-pro` · Publisher: `ohtoson`
 - MIT License · source: https://github.com/gaiceson/envlens-vscode

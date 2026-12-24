@@ -55,7 +55,7 @@ YOUR $19 ONE-TIME LIFETIME LICENSE UNLOCKS
 - GitHub Actions workflow generator: one command writes .github/workflows/envlens.yml, running the bundled EnvLens CLI on every push and pull request.
 
 HOW TO ACTIVATE
-1. Install EnvLens from the VS Code Marketplace (marketplace.visualstudio.com/items?itemName=ohtoson.envlens), or install envlens-1.0.0.vsix from the GitHub release or the file included with this purchase.
+1. Install EnvLens from the VS Code Marketplace (marketplace.visualstudio.com/items?itemName=ohtoson.envlens-pro), or install envlens-1.0.0.vsix from the GitHub release or the file included with this purchase.
 2. Command Palette → "EnvLens: Activate Pro License…"
 3. Paste the license key from this purchase. Pro unlocks immediately.
 

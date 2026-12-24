@@ -3,7 +3,7 @@
  * Central product / licensing / network / diagnostic configuration.
  */
 
-export const EXTENSION_ID = "ohtoson.envlens";
+export const EXTENSION_ID = "ohtoson.envlens-pro";
 export const PRODUCT_NAME = "EnvLens";
 export const PRODUCT_VERSION = "1.0.0";
 export const AUTHOR = "Ohtoson";

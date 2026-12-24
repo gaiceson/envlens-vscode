@@ -1,5 +1,5 @@
 {
-  "name": "envlens",
+  "name": "envlens-pro",
   "displayName": "EnvLens — .env Sync, Drift Guard & Schema Validator",
   "description": "Real-time .env and .env.example sync diagnostics, code usage scanning for process.env / import.meta.env / Deno.env, and one-click .env.example generation. Free core; optional Pro adds a multi-environment matrix view, .env.schema validation, masked reports and CI workflow generation.",
   "version": "1.0.0",

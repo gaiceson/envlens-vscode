@@ -10,8 +10,8 @@ const extensionSource = fs.readFileSync(path.join(ROOT, "src/extension.ts"), "ut
 
 describe("manifest — package.json", () => {
   it("declares identity, publisher and license", () => {
-    expect(pkg.name).toBe("envlens");
-    expect(EXTENSION_ID).toBe("ohtoson.envlens");
+    expect(pkg.name).toBe("envlens-pro");
+    expect(EXTENSION_ID).toBe("ohtoson.envlens-pro");
     expect(pkg.displayName).toContain("EnvLens");
     expect(pkg.displayName).toContain(".env Sync");
     expect(pkg.publisher).toBe("ohtoson");
