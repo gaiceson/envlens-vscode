@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-demo'; img-src data:;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EnvLens — Environment Matrix</title>
+<style nonce="demo">
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 28px 40px; background: #0f172a; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif; font-size: 13px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: #94a3b8; margin-bottom: 18px; font-size: 12.5px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #064e3b; color: #6ee7b7; border: 1px solid #059669; vertical-align: middle; margin-left: 8px; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .stat { background: #111c2e; border: 1px solid #1e3a5f; border-radius: 10px; padding: 12px 16px; min-width: 140px; }
+  .stat .num { font-size: 22px; font-weight: 800; color: #38bdf8; }
+  .stat .label { color: #94a3b8; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat.drift .num { color: #fbbf24; }
+  .file-card { background: #111c2e; border: 1px solid #1e3a5f; border-radius: 10px; padding: 10px 14px; min-width: 170px; }
+  .file-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+  .file-stats { display: flex; gap: 10px; font-size: 11.5px; }
+  .ok { color: #34d399; } .warn { color: #fbbf24; } .muted { color: #64748b; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: #111c2e; border: 1px solid #1e3a5f; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  thead th { background: #16233a; color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; position: sticky; top: 0; }
+  tbody th.key { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; color: #f1f5f9; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+  td.cell { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #cbd5e1; word-break: break-all; max-width: 340px; }
+  td.set { color: #a7f3d0; }
+  td.empty { color: #fbbf24; font-style: italic; }
+  td.missing { color: #64748b; }
+  .missing-file { color: #475569 !important; }
+  tr.drift th.key { box-shadow: inset 3px 0 0 #fbbf24; }
+  .drift-badge { font-size: 10px; font-weight: 700; color: #78350f; background: #fbbf24; border-radius: 999px; padding: 1px 7px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .tag { font-family: inherit; font-size: 10px; color: #64748b; font-weight: 400; }
+  .lock { font-size: 11px; }
+  .legend { margin-top: 14px; color: #94a3b8; font-size: 11.5px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .legend b { color: #cbd5e1; }
+  .empty-state { padding: 28px; text-align: center; color: #94a3b8; }
+  footer { margin-top: 18px; color: #64748b; font-size: 11px; }
+</style>
+</head>
+<body>
+  <h1>EnvLens Environment Matrix <span class="badge">PRO</span></h1>
+  <div class="sub">5 environment file(s) · 9 variable(s) · generated 2026-12-24 00:15:00 UTC</div>
+  <div class="cards">
+    <div class="stat"><div class="num">9</div><div class="label">Variables</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">Env files found</div></div>
+    <div class="stat drift"><div class="num">6</div><div class="label">Drifted variables</div></div>
+    <div class="file-card"><div class="file-name">.env</div><div class="file-stats"><span class="ok">8 set</span><span class="warn">0 empty</span><span class="muted">1 missing</span></div></div><div class="file-card"><div class="file-name">.env.local</div><div class="file-stats"><span class="ok">7 set</span><span class="warn">1 empty</span><span class="muted">1 missing</span></div></div><div class="file-card"><div class="file-name">.env.development</div><div class="file-stats"><span class="ok">4 set</span><span class="warn">0 empty</span><span class="muted">5 missing</span></div></div><div class="file-card"><div class="file-name">.env.staging</div><div class="file-stats"><span class="ok">7 set</span><span class="warn">0 empty</span><span class="muted">2 missing</span></div></div><div class="file-card"><div class="file-name">.env.production</div><div class="file-stats"><span class="ok">6 set</span><span class="warn">1 empty</span><span class="muted">2 missing</span></div></div>
+  </div>
+  
+  <table>
+    <thead><tr><th>Variable</th><th class="">.env</th><th class="">.env.local</th><th class="">.env.development</th><th class="">.env.staging</th><th class="">.env.production</th></tr></thead>
+    <tbody>
+<tr class=""><th scope="row" class="key">NODE_ENV</th><td class="cell set">development</td><td class="cell set">development</td><td class="cell set">development</td><td class="cell set">staging</td><td class="cell set">production</td></tr>
+<tr class="drift"><th scope="row" class="key">PORT <span class="drift-badge">drift</span></th><td class="cell set">3000</td><td class="cell set">3000</td><td class="cell set">3000</td><td class="cell set">8080</td><td class="cell empty">(empty)</td></tr>
+<tr class=""><th scope="row" class="key">API_URL</th><td class="cell set">https://api.dev.example.com</td><td class="cell set">https://localhost:4000</td><td class="cell set">https://api.dev.example.com</td><td class="cell set">https://api.staging.example.com</td><td class="cell set">https://api.example.com</td></tr>
+<tr class="drift"><th scope="row" class="key"><span class="lock" title="sensitive value masked">&#128274;</span> DATABASE_URL <span class="drift-badge">drift</span></th><td class="cell set">postgres://•••@db.prod.internal:5432/app</td><td class="cell missing">— missing</td><td class="cell missing">— missing</td><td class="cell set">postgres://•••@db.prod.internal:5432/app</td><td class="cell set">postgres://•••@db.prod.internal:5432/app</td></tr>
+<tr class="drift"><th scope="row" class="key"><span class="lock" title="sensitive value masked">&#128274;</span> STRIPE_SECRET_KEY <span class="drift-badge">drift</span></th><td class="cell set">sk…89 (42 chars)</td><td class="cell empty">(empty)</td><td class="cell missing">— missing</td><td class="cell set">sk…89 (42 chars)</td><td class="cell set">sk…89 (42 chars)</td></tr>
+<tr class="drift"><th scope="row" class="key">APP_NAME <span class="drift-badge">drift</span></th><td class="cell set">EnvLens Demo</td><td class="cell set">EnvLens Demo</td><td class="cell missing">— missing</td><td class="cell set">EnvLens Demo (staging)</td><td class="cell set">EnvLens Demo</td></tr>
+<tr class=""><th scope="row" class="key">DEBUG</th><td class="cell set">true</td><td class="cell set">true</td><td class="cell set">true</td><td class="cell set">false</td><td class="cell set">false</td></tr>
+<tr class="drift"><th scope="row" class="key">FEATURE_NEW_UI <span class="drift-badge">drift</span></th><td class="cell set">false</td><td class="cell set">true</td><td class="cell missing">— missing</td><td class="cell missing">— missing</td><td class="cell missing">— missing</td></tr>
+<tr class="drift"><th scope="row" class="key">LOCAL_TUNNEL_URL <span class="drift-badge">drift</span></th><td class="cell missing">— missing</td><td class="cell set">http://localhost:4040</td><td class="cell missing">— missing</td><td class="cell missing">— missing</td><td class="cell missing">— missing</td></tr>
+    </tbody>
+  </table>
+  <div class="legend">
+    <span><b>— missing</b> not defined in that file</span>
+    <span><b>(empty)</b> defined with an empty value</span>
+    <span><b>&#128274;</b> sensitive value masked</span>
+    <span><b>drift</b> environments disagree</span>
+  </div>
+  <footer>EnvLens 1.0.0 · sensitive values are masked — no raw secrets are shown or embedded.</footer>
+</body>
+</html>

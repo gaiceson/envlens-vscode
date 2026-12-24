@@ -1,0 +1,187 @@
+{
+  "name": "envlens",
+  "displayName": "EnvLens — .env Sync, Drift Guard & Schema Validator",
+  "description": "Real-time .env and .env.example sync diagnostics, code usage scanning for process.env / import.meta.env / Deno.env, and one-click .env.example generation. Free core; optional Pro adds a multi-environment matrix view, .env.schema validation, masked reports and CI workflow generation.",
+  "version": "1.0.0",
+  "publisher": "ohtoson",
+  "author": {
+    "name": "Ohtoson"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#111C2E",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "dotenv",
+    "environment variables",
+    "env schema",
+    "config",
+    "devops"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaiceson/envlens-vscode.git"
+  },
+  "homepage": "https://github.com/gaiceson/envlens-vscode",
+  "bugs": {
+    "url": "https://github.com/gaiceson/envlens-vscode/issues"
+  },
+  "pricing": "Free",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "envlens.compare",
+        "title": "Compare .env and .env.example",
+        "category": "EnvLens",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "envlens.refreshDiagnostics",
+        "title": "Refresh Diagnostics",
+        "category": "EnvLens",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "envlens.generateEnvExample",
+        "title": "Generate .env.example from .env",
+        "category": "EnvLens",
+        "icon": "$(file-add)"
+      },
+      {
+        "command": "envlens.scanCurrentFile",
+        "title": "Scan Current File for Env Usage",
+        "category": "EnvLens"
+      },
+      {
+        "command": "envlens.openMatrix",
+        "title": "Open Environment Matrix (Pro)",
+        "category": "EnvLens",
+        "icon": "$(table)"
+      },
+      {
+        "command": "envlens.validateSchema",
+        "title": "Validate .env.schema (Pro)",
+        "category": "EnvLens"
+      },
+      {
+        "command": "envlens.exportReport",
+        "title": "Export Safe Masking Report (Pro)",
+        "category": "EnvLens"
+      },
+      {
+        "command": "envlens.generateCiWorkflow",
+        "title": "Generate GitHub Actions Workflow (Pro)",
+        "category": "EnvLens"
+      },
+      {
+        "command": "envlens.showStatus",
+        "title": "Show Status & License Info",
+        "category": "EnvLens",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "envlens.activateLicense",
+        "title": "Activate Pro License…",
+        "category": "EnvLens",
+        "icon": "$(key)"
+      },
+      {
+        "command": "envlens.verifyLicense",
+        "title": "Verify License Now",
+        "category": "EnvLens"
+      },
+      {
+        "command": "envlens.removeLicense",
+        "title": "Remove License Key",
+        "category": "EnvLens"
+      },
+      {
+        "command": "envlens.openUpgrade",
+        "title": "Get Pro ($19 Lifetime)…",
+        "category": "EnvLens",
+        "icon": "$(rocket)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "envlens.openMatrix",
+          "group": "envlens@1",
+          "when": "explorerResourceIsRoot"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "EnvLens",
+      "properties": {
+        "envlens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time .env sync and env usage diagnostics."
+        },
+        "envlens.environmentFiles": {
+          "type": "array",
+          "default": [
+            ".env",
+            ".env.local",
+            ".env.development",
+            ".env.staging",
+            ".env.production"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "markdownDescription": "**Pro** — environment files to include in the matrix view and reports, in display order. Additional `.env.*` files in the workspace root are appended automatically."
+        },
+        "envlens.ignoredVariables": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Variables that are never reported as missing (for example NODE_ENV or platform-injected names)."
+        },
+        "envlens.schemaFile": {
+          "type": "string",
+          "default": ".env.schema",
+          "description": "Path (relative to the workspace root) of the schema file."
+        },
+        "envlens.schemaReportUndeclared": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "**Pro** — when validating against `.env.schema`, also report variables in `.env` that are not declared in the schema."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "smoke": "node scripts/smoke-built-extension.cjs",
+    "package": "npx @vscode/vsce package --no-dependencies",
+    "compile": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

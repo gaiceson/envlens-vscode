@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-24T00:11:07.526Z",
+  "vsix": {
+    "file": "envlens-1.0.0.vsix",
+    "bytes": 54923,
+    "manifest": {
+      "id": "ohtoson.envlens",
+      "version": "1.0.0",
+      "displayName": "EnvLens — .env Sync, Drift Guard & Schema Validator"
+    },
+    "files": [
+      "extension.vsixmanifest",
+      "[Content_Types].xml",
+      "extension/package.json",
+      "extension/readme.md",
+      "extension/LICENSE.txt",
+      "extension/changelog.md",
+      "extension/dist/extension.js",
+      "extension/dist/envlens-cli.js",
+      "extension/assets/icon.png"
+    ]
+  },
+  "bundle": {
+    "path": "extension/dist/extension.js",
+    "bytes": 98296,
+    "requires": [
+      "node:fs",
+      "node:https",
+      "node:path",
+      "vscode"
+    ]
+  },
+  "cli": {
+    "bytes": 30826,
+    "requires": [
+      "node:fs",
+      "node:path"
+    ]
+  },
+  "checks": [
+    {
+      "name": "VSIX manifest has the expected identity",
+      "pass": true
+    },
+    {
+      "name": "bundles only require node builtins (+ vscode for the extension)",
+      "pass": true
+    },
+    {
+      "name": "activation registers all 13 commands",
+      "pass": true
+    },
+    {
+      "name": "Free: .env drift diagnostics appear in the Problems panel",
+      "pass": true
+    },
+    {
+      "name": "Free: code usage scan flags variables missing from .env",
+      "pass": true
+    },
+    {
+      "name": "Free: compare command summarizes drift",
+      "pass": true
+    },
+    {
+      "name": "Free: Pro commands are gated with an upgrade prompt",
+      "pass": true
+    },
+    {
+      "name": "Free: one-click .env.example generation strips sensitive values",
+      "pass": true
+    },
+    {
+      "name": "Pro: cached license unlocks Pro features",
+      "pass": true
+    },
+    {
+      "name": "Pro: schema validation reports errors in the Problems panel",
+      "pass": true
+    },
+    {
+      "name": "Pro: environment matrix webview renders masked values and drift",
+      "pass": true
+    },
+    {
+      "name": "Pro: masked Markdown and JSON reports contain no raw secrets",
+      "pass": true
+    },
+    {
+      "name": "Pro: GitHub Actions workflow is generated and the extracted CLI passes on the workspace",
+      "pass": true
+    },
+    {
+      "name": "Pro: license commands are registered and handle no-key verify",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  }
+}

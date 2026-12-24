@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-24T00:11:14.730386+00:00",
+  "endpoint": "POST https://api.gumroad.com/v2/licenses/verify",
+  "product_id": "AAKQy6yutbO3ZrEt8zbZDw==",
+  "license_key": "00000000-00000000-00000000-00000000 (dummy)",
+  "httpStatus": 404,
+  "response": {
+    "success": false,
+    "message": "That license does not exist for the provided product."
+  },
+  "expected": "HTTP 404 / success=false \u2014 product id is wired to the live Gumroad product; the dummy key is rejected.",
+  "verified": true
+}
